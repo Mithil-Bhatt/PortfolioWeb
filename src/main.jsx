@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+const portraitAsset = Object.values(import.meta.glob("../public/images/mithil-bhatt.webp", { eager: true, query: "?url", import: "default" }))[0];
 import {
   ArrowDown,
   ArrowRight,
@@ -258,7 +259,7 @@ function App() {
                 <em>curiosity.</em>
               </h2>
               <div className="portrait-frame">
-                <img src="/images/mithil-bhatt.png" alt="Mithil Bhatt smiling" loading="lazy" />
+                <img src={portraitAsset} alt="Mithil Bhatt smiling" loading="lazy" />
                 <span className="portrait-caption">THE PERSON BEHIND THE CODE <span>↗</span></span>
                 <span className="portrait-sticker">✳</span>
               </div>

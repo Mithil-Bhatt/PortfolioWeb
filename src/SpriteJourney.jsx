@@ -16,37 +16,37 @@ const scenes = [
     key: "ironman",
     selector: ".hero",
     label: "ENGINEERING THAT TAKES FLIGHT",
-    asset: "/sprites/armored-inventor.png",
+    asset: () => import("../public/sprites/armored-inventor.webp").then((module) => module.default),
   },
   {
     key: "batman",
     selector: "#about",
     label: "ON NIGHT WATCH FOR YOUR PRODUCT",
-    asset: "/sprites/night-guardian.png",
+    asset: () => import("../public/sprites/night-guardian.webp").then((module) => module.default),
   },
   {
     key: "wolverine",
     selector: "#work",
     label: "CUTTING THROUGH COMPLEXITY",
-    asset: "/sprites/clawed-hero.png",
+    asset: () => import("../public/sprites/clawed-hero.webp").then((module) => module.default),
   },
   {
     key: "optimus",
     selector: "#experience",
     label: "BUILT TO ADAPT AND SCALE",
-    asset: "/sprites/transforming-robot.png",
+    asset: () => import("../public/sprites/transforming-robot.webp").then((module) => module.default),
   },
   {
     key: "hulk",
     selector: "#stack",
     label: "POWERING HEAVY WORKLOADS",
-    asset: "/sprites/green-powerhouse.png",
+    asset: () => import("../public/sprites/green-powerhouse.webp").then((module) => module.default),
   },
   {
     key: "webhero",
     selector: ".education-section",
     label: "CONNECTING EVERY MOVING PART",
-    asset: "/sprites/web-slinger.png",
+    asset: () => import("../public/sprites/web-slinger.webp").then((module) => module.default),
   },
 ];
 
@@ -201,7 +201,16 @@ export default function SpriteJourney() {
     asset: "",
     secondary: null,
   });
+  const [loadedAssets, setLoadedAssets] = useState({});
   const [scrolling, setScrolling] = useState(false);
+  useEffect(() => {
+    const keys = scene.key === "team" ? scenes.map((item) => item.key) : [scene.key, scene.secondary?.key].filter(Boolean);
+    keys.forEach((key) => {
+      if (loadedAssets[key]) return;
+      const item = scenes.find((candidate) => candidate.key === key);
+      if (item) item.asset().then((asset) => setLoadedAssets((current) => current[key] ? current : { ...current, [key]: asset }));
+    });
+  }, [scene.key, scene.secondary?.key, loadedAssets]);
   useEffect(() => {
     let frame = 0;
     let idleTimer;
@@ -338,7 +347,7 @@ export default function SpriteJourney() {
         {scenes.map((item) => (
           <Sprite
             key={item.key}
-            item={item}
+            item={{ ...item, asset: loadedAssets[item.key] }}
             progress={
               item.key === "ironman"
                 ? 0.375
@@ -380,10 +389,10 @@ export default function SpriteJourney() {
       )}
       {scene.secondary &&
         !["batman", "hulk", "webhero"].includes(scene.key) && (
-          <Sprite item={scene.secondary} progress={1} companion />
+          <Sprite item={{ ...scene.secondary, asset: loadedAssets[scene.secondary.key] }} progress={1} companion />
         )}
       <Sprite
-        item={scene}
+        item={{ ...scene, asset: loadedAssets[scene.key] }}
         progress={scene.progress}
         onActivate={scene.key === "ironman" ? () => setBooting(true) : scene.key === "batman" ? () => setNightWatch(true) : scene.key === "wolverine" ? () => setClawing(true) : scene.key === "optimus" ? () => { if (!transforming) setTransforming(true); } : scene.key === "hulk" ? () => setSmashing(true) : scene.key === "webhero" ? startWebConnect : undefined}
         activateLabel={scene.key === "batman" ? "Activate Batman night watch" : scene.key === "wolverine" ? "Reveal the next project with Wolverine" : scene.key === "optimus" ? "Transform the experience layout" : scene.key === "hulk" ? "Activate Hulk smash" : scene.key === "webhero" ? "Connect the page with Spider-Man's webs" : "Activate Iron Man system boot"}
