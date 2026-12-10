@@ -1,0 +1,1224 @@
+.sprite-journey {
+  position: fixed;
+  right: 3.5vw;
+  bottom: 5vh;
+  width: 210px;
+  height: 250px;
+  z-index: 25;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  filter: drop-shadow(0 14px 15px #000a);
+  animation: sprite-enter 0.5s ease both;
+}
+.sprite-journey .journey-sprite[role="button"] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.sprite-journey .journey-sprite[role="button"]:focus-visible {
+  outline: 3px solid #aef5ff;
+  border-radius: 12px;
+}
+.hulk-smash main > section,
+.hulk-smash .site-header,
+.hulk-smash .progress,
+.hulk-smash .sprite-journey {
+  animation: page-smash .86s cubic-bezier(.2,.75,.25,1) .16s both;
+}
+.hulk-smash body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 71;
+  pointer-events: none;
+  background: radial-gradient(circle at 78% 72%, #e8ffb6bb 0 1%, #a9ec6577 8%, transparent 45%);
+  animation: smash-flash .75s ease-out .22s both;
+}
+.sprite-motion .sprite-hulk.smashing .journey-sprite {
+  animation: hulk-click-slam .66s ease-in-out both !important;
+}
+@keyframes hulk-click-slam {
+  0% { translate: 0 0; scale: 1; }
+  28% { translate: 0 -16px; scale: 1.06 .94; }
+  48% { translate: 0 14px; scale: 1.13 .87; }
+  66% { translate: 0 0; scale: .96 1.04; }
+  100% { translate: 0 0; scale: 1; }
+}
+@keyframes page-smash {
+  0%, 18%, 100% { translate: 0 0; }
+  25% { translate: -17px 13px; }
+  33% { translate: 15px -11px; }
+  41% { translate: -13px 10px; }
+  49% { translate: 11px -8px; }
+  58% { translate: -8px 6px; }
+  68% { translate: 5px -4px; }
+  80% { translate: -2px 2px; }
+}
+@keyframes smash-flash {
+  0%, 25%, 100% { opacity: 0; }
+  34% { opacity: 1; }
+  70% { opacity: .25; }
+}
+.claw-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 72;
+  overflow: hidden;
+  pointer-events: none;
+}
+.claw-screen i {
+  position: absolute;
+  left: -5vw;
+  top: 34%;
+  width: 72vw;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, #f6fff2 14%, #d7ff9a 78%, transparent);
+  box-shadow: 0 0 12px 3px #c5f367aa, 0 0 35px #f4fff5aa;
+  transform: translateX(-85vw) rotate(-16deg);
+  animation: claw-sweep .72s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.claw-screen i:nth-child(2) { top: 45%; animation-delay: .09s; }
+.claw-screen i:nth-child(3) { top: 56%; animation-delay: .18s; }
+.web-connect-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 72;
+  overflow: visible;
+  pointer-events: none;
+}
+.web-connect-screen line {
+  stroke: #e7faff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 5px #9be8ff);
+  animation: web-shoot 1.45s ease-in-out both;
+}
+.web-connected {
+  animation: web-pull 1.5s ease-in-out both;
+}
+@keyframes web-shoot {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  12% { opacity: 1; }
+  32%, 72% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes web-pull {
+  0%, 28%, 100% { transform: translate(0, 0); }
+  53%, 68% { transform: translate(var(--web-pull-x), var(--web-pull-y)); }
+}
+.transform-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 73;
+  pointer-events: none;
+  overflow: hidden;
+}
+.transform-screen span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  border: 3px solid #17273a;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, #ffffff12 35px 37px, transparent 38px 73px),
+    repeating-linear-gradient(0deg, transparent 0 90px, #0c172966 91px 96px, transparent 97px 166px),
+    linear-gradient(135deg, #49779a, #172b49 48%, #a8262c 49%, #591a28);
+  box-shadow: inset 0 0 40px #d7edff44, 0 0 32px #0009;
+}
+.transform-screen span:first-child {
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 97% 35%, 100% 50%, 97% 65%, 100% 100%, 0 100%);
+  animation: panel-fold-left 1.5s cubic-bezier(.45,0,.2,1) both;
+}
+.transform-screen span:last-child {
+  right: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 3% 65%, 0 50%, 3% 35%);
+  animation: panel-fold-right 1.5s cubic-bezier(.45,0,.2,1) both;
+}
+@keyframes panel-fold-left {
+  0% { transform: translateX(-105%) perspective(600px) rotateY(-18deg); }
+  39%, 58% { transform: translateX(0) perspective(600px) rotateY(0); }
+  100% { transform: translateX(-105%) perspective(600px) rotateY(-18deg); }
+}
+@keyframes panel-fold-right {
+  0% { transform: translateX(105%) perspective(600px) rotateY(18deg); }
+  39%, 58% { transform: translateX(0) perspective(600px) rotateY(0); }
+  100% { transform: translateX(105%) perspective(600px) rotateY(18deg); }
+}
+.optimus-transformed .experience-section .timeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  border-top: 0;
+}
+.optimus-transformed .experience-section .timeline-row {
+  display: grid;
+  grid-template-columns: 1fr 20px;
+  gap: 18px;
+  align-content: start;
+  padding: 30px;
+  border: 1px solid #65848a;
+  background: linear-gradient(135deg, #182935, #101610 72%);
+  box-shadow: inset 4px 0 #b52d35, 0 12px 30px #0003;
+}
+.optimus-transformed .experience-section .timeline-period { grid-column: 1; grid-row: 1; }
+.optimus-transformed .experience-section .timeline-dot { grid-column: 2; grid-row: 1; }
+.optimus-transformed .experience-section .timeline-info { grid-column: 1 / -1; grid-row: 2; }
+.optimus-transformed .experience-section .timeline-row > svg { grid-column: 2; grid-row: 2; }
+@media (max-width: 700px) {
+  .optimus-transformed .experience-section .timeline { grid-template-columns: 1fr; }
+}
+.claw-reveal .project-row.expanded {
+  animation: claw-card-flash .9s ease-out .5s both;
+}
+@keyframes claw-sweep {
+  0% { transform: translateX(-85vw) rotate(-16deg); opacity: 0; }
+  12%, 80% { opacity: 1; }
+  100% { transform: translateX(155vw) rotate(-16deg); opacity: 0; }
+}
+@keyframes claw-card-flash {
+  0% { box-shadow: inset 0 0 0 0 #c5f36700; }
+  40% { box-shadow: inset 0 0 0 3px #c5f367, 0 0 30px #c5f36777; }
+  100% { box-shadow: inset 0 0 0 0 #c5f36700; }
+}
+.night-watch body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: radial-gradient(circle 310px at 50% 48%, #03060900 0 64%, #03060999 100%);
+  animation: night-spotlight 2.2s ease-in-out both;
+}
+.night-watch body::before {
+  content: "";
+  position: fixed;
+  top: 24%;
+  left: 0;
+  z-index: 71;
+  width: min(440px, 45vw);
+  aspect-ratio: 2.5;
+  background: #a9d76b;
+  clip-path: polygon(0 48%, 8% 35%, 17% 46%, 25% 31%, 34% 44%, 42% 25%, 46% 34%, 47% 12%, 50% 24%, 53% 12%, 54% 34%, 58% 25%, 66% 44%, 75% 31%, 83% 46%, 92% 35%, 100% 48%, 83% 54%, 69% 61%, 57% 55%, 50% 72%, 43% 55%, 31% 61%, 17% 54%);
+  filter: drop-shadow(0 0 12px #c5f367) drop-shadow(0 0 26px #c5f367aa);
+  pointer-events: none;
+  animation: bat-shadow-sweep 1.35s ease-in-out .15s both;
+}
+@keyframes night-spotlight {
+  0%, 100% { opacity: 0; }
+  23%, 73% { opacity: 1; }
+}
+@keyframes bat-shadow-sweep {
+  0% { transform: translate(-110%, 8vh) rotate(-10deg) scale(.7); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translate(120vw, -4vh) rotate(8deg) scale(1.2); opacity: 0; }
+}
+.sprite-ironman.booting::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 43%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #eaffff;
+  box-shadow: 0 0 16px 9px #aefaff, 0 0 55px 24px #45d9ff99;
+  transform: translate(-50%, -50%);
+  animation: arc-charge .58s ease-in forwards;
+  pointer-events: none;
+}
+.iron-boot body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0 45%, #b9faff22 49%, #efffffcc 50%, #54dbff77 51%, transparent 57%);
+  box-shadow: inset 0 0 80px #48d9ff33;
+  transform: translateY(-110%);
+  animation: system-scan 1.15s ease-in-out .48s forwards;
+}
+.iron-boot .project-row {
+  animation: project-boot .45s ease-out both;
+}
+.iron-boot .project-row:nth-child(1) { animation-delay: 1.12s; }
+.iron-boot .project-row:nth-child(2) { animation-delay: 1.29s; }
+.iron-boot .project-row:nth-child(3) { animation-delay: 1.46s; }
+.iron-boot .project-row:nth-child(4) { animation-delay: 1.63s; }
+.iron-boot .project-row:nth-child(5) { animation-delay: 1.8s; }
+@keyframes arc-charge {
+  0% { opacity: 0; scale: .2; }
+  65% { opacity: 1; scale: 1.8; }
+  100% { opacity: 0; scale: 2.5; }
+}
+@keyframes system-scan {
+  0% { transform: translateY(-110%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+@keyframes project-boot {
+  0% { box-shadow: inset 0 0 0 0 #79e7ff00; }
+  45% { box-shadow: inset 0 0 0 3px #79e7ff, 0 0 28px #79e7ff66; }
+  100% { box-shadow: inset 0 0 0 0 #79e7ff00; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transform-screen { display: none; }
+  .web-connect-screen { display: none; }
+  .hulk-smash body::after { display: none; }
+  .sprite-ironman.booting::after,
+  .iron-boot body::after,
+  .iron-boot .project-row,
+  .night-watch body::before,
+  .night-watch body::after,
+  .claw-screen i,
+  .claw-reveal .project-row.expanded,
+  .transform-screen span,
+  .web-connected,
+  .hulk-smash main > section,
+  .hulk-smash .site-header,
+  .hulk-smash .progress,
+  .hulk-smash .sprite-journey,
+  .sprite-motion .sprite-hulk.smashing .journey-sprite { animation: none !important; }
+}
+.team-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  pointer-events: none;
+  overflow: hidden;
+}
+.team-scene .sprite-journey {
+  position: absolute;
+  inset: auto;
+  width: 150px;
+  height: 180px;
+  filter: drop-shadow(0 12px 14px #0009) saturate(1.12) contrast(1.08);
+  animation: none !important;
+  transform: none !important;
+  pointer-events: auto;
+}
+.team-hitbox {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.team-hitbox:focus-visible {
+  outline: 3px solid #111811;
+  outline-offset: 5px;
+}
+.comic-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 3;
+  width: max-content;
+  max-width: 215px;
+  padding: 11px 14px;
+  border: 3px solid #111811;
+  border-radius: 18px 18px 18px 4px;
+  background: #fffdf3;
+  color: #111811;
+  box-shadow: 5px 5px 0 #111811;
+  font: 800 13px/1.25 "Space Grotesk", sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px) rotate(-3deg) scale(.9);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  pointer-events: none;
+}
+.comic-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 17px;
+  height: 17px;
+  border-right: 3px solid #111811;
+  border-bottom: 3px solid #111811;
+  background: #fffdf3;
+  transform: translateX(-50%) rotate(45deg);
+}
+.team-scene .sprite-journey:hover .comic-bubble,
+.team-scene .sprite-journey:focus-within .comic-bubble,
+.comic-bubble.is-speaking {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) rotate(-3deg) scale(1);
+}
+.team-optimus .comic-bubble,
+.team-ironman .comic-bubble {
+  left: auto;
+  right: 0;
+  transform: translate(0, 8px) rotate(3deg) scale(.9);
+}
+.team-optimus:hover .comic-bubble,
+.team-optimus:focus-within .comic-bubble,
+.team-optimus .comic-bubble.is-speaking,
+.team-ironman:hover .comic-bubble,
+.team-ironman:focus-within .comic-bubble,
+.team-ironman .comic-bubble.is-speaking {
+  transform: translate(0, 0) rotate(3deg) scale(1);
+}
+.team-scene .journey-sprite {
+  width: 150px;
+  height: 150px;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+.team-scene .journey-label {
+  display: none;
+}
+.team-scene .sprite-companion {
+  display: flex;
+  opacity: 1;
+  transform: none;
+  z-index: 1;
+}
+.team-scene .team-ironman {
+  left: 82%;
+  top: 25%;
+}
+.team-scene .team-ironman .journey-sprite {
+  width: 145px;
+  height: 145px;
+}
+.team-scene .team-batman {
+  left: 11%;
+  top: 15%;
+  width: 105px;
+  height: 120px;
+}
+.team-scene .team-batman .journey-sprite {
+  width: 105px;
+  height: 105px;
+}
+.team-scene .team-wolverine {
+  left: 20%;
+  bottom: 10%;
+  width: 120px;
+  height: 130px;
+}
+.team-scene .team-wolverine .journey-sprite {
+  width: 120px;
+  height: 120px;
+}
+.team-scene .team-optimus {
+  left: 82%;
+  bottom: 12%;
+  width: 180px;
+  height: 190px;
+}
+.team-scene .team-optimus .journey-sprite {
+  width: 175px;
+  height: 175px;
+}
+.team-scene .team-hulk {
+  left: 47%;
+  bottom: 12%;
+  width: 155px;
+  height: 180px;
+}
+.team-scene .team-hulk .journey-sprite {
+  width: 155px;
+  height: 155px;
+}
+.team-scene .team-webhero {
+  left: 51%;
+  top: 20%;
+  width: 125px;
+  height: 145px;
+}
+.team-scene .team-webhero .journey-sprite {
+  width: 125px;
+  height: 125px;
+}
+.team-scene .team-webhero::before {
+  content: none;
+}
+.sprite-companion {
+  opacity: 0.45;
+  transform: scale(0.55) translate(-170px, 65px);
+  z-index: 34;
+}
+.sprite-companion .journey-sprite {
+  animation: sprite-idle 3s ease-in-out infinite;
+}
+.journey-sprite {
+  display: block;
+  width: 195px;
+  height: 195px;
+  background-repeat: no-repeat;
+  background-size: 400% 200%;
+  image-rendering: pixelated;
+  transform: translate(var(--travel-x), var(--travel));
+  transition: transform 0.2s linear;
+  animation: sprite-idle 2.6s ease-in-out infinite;
+}
+.sprite-batman .journey-sprite {
+  width: 195px;
+  height: 195px;
+  background-size: 400% 200%;
+  image-rendering: pixelated;
+
+  background-repeat: no-repeat;
+  animation: sprite-idle 2.6s ease-in-out infinite;
+}
+.sprite-batman.batman-throwing .journey-sprite {
+  animation: batman-windup 0.6s ease-in-out infinite alternate;
+}
+.journey-label {
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  max-width: 190px;
+  white-space: normal;
+  line-height: 1.35;
+  background: #111811e8;
+  border: 1px solid #c5f36766;
+  color: #d6e9c3;
+  padding: 6px 9px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.journey-label span {
+  color: #c5f367;
+  margin-left: 4px;
+}
+.sprite-ironman {
+  right: 7vw;
+  bottom: 19vh;
+}
+.sprite-ironman .journey-sprite {
+  width: 230px;
+  height: 230px;
+  animation: iron-hover 2.4s ease-in-out infinite;
+}
+.sprite-ironman .journey-label {
+  bottom: -18px;
+}
+.sprite-batman {
+  right: 3vw;
+  bottom: 4vh;
+  width: 175px;
+  height: 205px;
+}
+.sprite-wolverine {
+  right: 3vw;
+  bottom: 2vh;
+}
+.sprite-optimus {
+  right: 3vw;
+  bottom: 2vh;
+  width: 250px;
+}
+.sprite-optimus .journey-sprite {
+  width: 240px;
+  height: 240px;
+  animation: truck-rumble 1.1s ease-in-out infinite;
+}
+.sprite-hulk {
+  right: 3vw;
+  bottom: 2vh;
+}
+.sprite-hulk .journey-sprite {
+  width: 220px;
+  height: 220px;
+}
+.sprite-webhero {
+  right: 3vw;
+  bottom: 2vh;
+}
+.sprite-webhero .journey-sprite {
+  width: 220px;
+  height: 220px;
+}
+.thruster-trail {
+  position: absolute;
+  bottom: 20px;
+  left: 27px;
+  width: 42px;
+  height: 105px;
+  opacity: 0.65;
+  transform: rotate(18deg);
+  filter: blur(4px);
+}
+.thruster-trail i,
+.thruster-trail b,
+.thruster-trail em {
+  position: absolute;
+  bottom: 0;
+  width: 13px;
+  height: var(--flame, 75px);
+  border-radius: 50%;
+  background: linear-gradient(#eaffff, #5fe1ff88, transparent);
+  filter: drop-shadow(0 0 8px #65e5ff);
+  animation: flame-flicker 0.18s steps(2, end) infinite alternate;
+}
+.thruster-trail i {
+  left: 2px;
+  height: 78px;
+}
+.thruster-trail b {
+  left: 15px;
+  height: 103px;
+  animation-delay: -0.1s;
+}
+.thruster-trail em {
+  left: 28px;
+  height: 68px;
+  animation-delay: -0.05s;
+}
+.journey-webline {
+  position: absolute;
+  width: 2px;
+  height: 180px;
+  right: 105px;
+  top: -165px;
+  transform: rotate(-18deg);
+  transform-origin: bottom;
+  background: linear-gradient(#d8f8ff00, #d8f8ff, #d8f8ff00);
+  filter: drop-shadow(0 0 4px #a8efff);
+}
+.journey-webline i {
+  position: absolute;
+  bottom: -5px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  background: #e9fcff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #a8efff;
+}
+.claw-underline {
+  position: absolute;
+  width: 185px;
+  height: 4px;
+  left: -155px;
+  top: 45px;
+  background: #c5f367;
+  box-shadow: 0 0 14px #c5f367;
+  transform: rotate(-8deg) scaleX(var(--progress, 1));
+  transform-origin: right;
+  animation: underline-draw 0.45s ease-out both;
+}
+.hulk-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hulk-effects::before {
+  content: "";
+  position: absolute;
+  bottom: 36px;
+  left: 15%;
+  width: 70%;
+  height: 20px;
+  background: #d5d6a644;
+  filter: blur(8px);
+  animation: dust-pop 0.65s ease-out both;
+}
+.hulk-dust {
+  position: absolute;
+  bottom: 38px;
+  width: 40px;
+  height: 25px;
+  border-radius: 50%;
+  background: #b9c6a866;
+  filter: blur(6px);
+  animation: dust-pop 0.65s ease-out both;
+}
+.hulk-effects > i,
+.hulk-effects > b,
+.hulk-effects > em {
+  position: absolute;
+  bottom: 45px;
+  left: 48%;
+  width: 5px;
+  height: 22px;
+  background: #d8dda7;
+  box-shadow: 0 0 9px #d8dda7;
+  clip-path: polygon(50% 0, 100% 45%, 65% 100%, 0 60%);
+  animation: impact-pixel 0.48s ease-out infinite;
+}
+.hulk-effects > b {
+  left: 35%;
+  bottom: 34px;
+  animation-delay: 0.12s;
+  transform: rotate(-35deg);
+}
+.hulk-effects > em {
+  left: 65%;
+  bottom: 32px;
+  animation-delay: 0.2s;
+  transform: rotate(35deg);
+}
+.dust-one {
+  left: 20px;
+}
+.dust-two {
+  right: 15px;
+  animation-delay: 0.08s;
+}
+.hulk-impact {
+  animation: impact-nudge 0.25s ease-in-out 2;
+}
+.sprite-hulk.hulk-impact .journey-sprite {
+  animation: hulk-slam 0.35s ease-in-out infinite alternate;
+}
+.sprite-optimus .journey-sprite {
+  transition: filter 0.25s;
+}
+.sprite-optimus .journey-sprite {
+  filter: drop-shadow(0 0 7px #57aaff99);
+}
+.sprite-webhero .journey-sprite {
+  transform-origin: top center;
+}
+.sprite-wolverine .journey-sprite {
+  animation: wolverine-run 0.48s steps(2, end) infinite;
+}
+.batarang-flight {
+  position: absolute;
+  z-index: 4;
+  left: 8px;
+  top: 42px;
+  width: 1px;
+  height: 1px;
+  transform: translate(var(--flight-x), var(--flight-y));
+  transition: transform 0.1s linear;
+}
+.journey-batarang {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 20px;
+  background: #d2c674;
+  clip-path: polygon(
+    0 40%,
+    20% 10%,
+    37% 43%,
+    50% 0,
+    63% 43%,
+    80% 10%,
+    100% 40%,
+    75% 52%,
+    60% 80%,
+    50% 55%,
+    40% 80%,
+    25% 52%
+  );
+  transform: rotate(calc(var(--throw-progress) * 1080deg));
+  filter: drop-shadow(0 0 9px #fff8a6);
+  animation: batarang-spin 0.42s linear infinite;
+}
+.journey-batarang {
+}
+.sprite-batman .journey-batarang {
+  filter: drop-shadow(0 0 8px #fff8a6);
+}
+.work-heading {
+  position: relative;
+  display: inline-block;
+}
+.work-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 5px;
+  background: linear-gradient(90deg, #c5f367, #edffd0);
+  box-shadow: 0 0 14px #c5f367;
+  transform: scaleX(0);
+  transform-origin: left;
+  border-radius: 10px;
+}
+.sprite-scene-wolverine .work-heading::after {
+  animation: heading-slash 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+.sprite-wolverine ~ .sprite-wolverine {
+  display: none;
+}
+.sprite-journey.sprite-wolverine::after {
+  content: "";
+  position: fixed;
+  left: clamp(24px, 6vw, 90px);
+  top: 43vh;
+  width: min(410px, 45vw);
+  height: 5px;
+  pointer-events: none;
+  background: #c5f367;
+  box-shadow: 0 0 15px #c5f367;
+  transform: scaleX(var(--underline-progress, 0)) rotate(-3deg);
+  transform-origin: left;
+}
+.journey-slash i,
+.journey-slash b,
+.journey-slash em {
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 72px;
+  background: linear-gradient(transparent, #e1fbff, #87e4ff);
+  box-shadow: 0 0 12px #87e4ff;
+  transform: rotate(23deg);
+  animation: claw-streak 0.36s ease-out infinite;
+}
+.journey-slash b {
+  left: 22px;
+  height: 54px;
+  animation-delay: 0.08s;
+}
+.journey-slash em {
+  left: 43px;
+  height: 64px;
+  animation-delay: 0.15s;
+}
+.sprite-motion.idle .sprite-ironman .journey-sprite {
+  animation: iron-hover 2.4s ease-in-out infinite;
+}
+.sprite-motion.idle .sprite-batman .journey-sprite {
+  animation: batman-cape-idle 2.8s ease-in-out infinite;
+}
+.sprite-motion.idle .sprite-webhero .journey-sprite {
+  animation: web-swing 0.95s ease-in-out infinite alternate;
+}
+.sprite-motion.idle .sprite-wolverine .journey-sprite {
+  animation: wolverine-idle 2s ease-in-out infinite;
+}
+.sprite-motion.idle .sprite-hulk .journey-sprite {
+  animation: hulk-breathe 2.4s ease-in-out infinite;
+}
+.sprite-motion.scrolling .journey-sprite {
+  animation-play-state: paused;
+}
+.journey-slash {
+  position: absolute;
+  right: 150px;
+  top: 35px;
+  color: #c5f5ff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 75px;
+  font-weight: 700;
+  letter-spacing: -0.4em;
+  transform: skewX(-20deg);
+  text-shadow:
+    0 0 10px #87e4ff,
+    0 0 22px #87e4ff;
+  animation: slash-flash 0.3s ease-out both;
+}
+@keyframes sprite-enter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes sprite-idle {
+  50% {
+    translate: 0 -5px;
+  }
+}
+@keyframes batman-windup {
+  to {
+    translate: -5px -5px;
+    rotate: -2deg;
+  }
+}
+@keyframes batarang-spin {
+  to {
+    filter: drop-shadow(0 0 12px #fff8a6);
+  }
+}
+@keyframes trail-pulse {
+  to {
+    opacity: 0.95;
+    height: 115px;
+  }
+}
+@keyframes web-pull {
+  to {
+    rotate: 8deg;
+    height: 205px;
+  }
+}
+@keyframes underline-draw {
+  from {
+    transform: rotate(-8deg) scaleX(0);
+  }
+  to {
+    transform: rotate(-8deg) scaleX(1);
+  }
+}
+@keyframes dust-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.4);
+  }
+  to {
+    opacity: 0.8;
+    transform: translateY(0) scale(1.4);
+  }
+}
+@keyframes impact-nudge {
+  25% {
+    translate: -3px 0;
+  }
+  75% {
+    translate: 3px 0;
+  }
+}
+@keyframes hulk-slam {
+  to {
+    translate: 0 8px;
+  }
+}
+@keyframes web-swing {
+  to {
+    rotate: 8deg;
+    translate: 0 -10px;
+  }
+}
+@keyframes wolverine-run {
+  50% {
+    translate: 0 -5px;
+  }
+}
+@keyframes flame-flicker {
+  to {
+    scale: 0.78 1.12;
+    opacity: 0.65;
+  }
+}
+@keyframes impact-pixel {
+  0% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -28px;
+  }
+}
+@keyframes claw-streak {
+  0% {
+    opacity: 0;
+    translate: -10px 15px;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 15px -12px;
+  }
+}
+@keyframes batman-cape-idle {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 -5px;
+    rotate: -1deg;
+  }
+}
+@keyframes wolverine-idle {
+  50% {
+    translate: 0 -3px;
+    rotate: 1deg;
+  }
+}
+@keyframes hulk-breathe {
+  50% {
+    scale: 1.015 0.99;
+  }
+}
+@keyframes heading-slash {
+  0% {
+    transform: scaleX(0);
+  }
+  72% {
+    transform: scaleX(1.08);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes crew-float {
+  50% {
+    translate: 0 -24px;
+  }
+}
+@keyframes crew-perch {
+  50% {
+    translate: -12px -9px;
+    rotate: 2deg;
+  }
+}
+@keyframes crew-walk {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 18px -3px;
+  }
+}
+@keyframes crew-flex {
+  50% {
+    translate: 0 -5px;
+    scale: 1.025 1.01;
+  }
+}
+@keyframes crew-hang {
+  50% {
+    translate: 0 12px;
+    rotate: 3deg;
+  }
+}
+@keyframes iron-hover {
+  50% {
+    translate: 0 -13px;
+  }
+}
+@keyframes truck-rumble {
+  50% {
+    translate: 0 -2px;
+  }
+}
+@keyframes slash-flash {
+  from {
+    opacity: 0;
+    translate: -30px 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (max-width: 700px) {
+  .sprite-journey {
+    right: 8px;
+    bottom: 12px;
+    width: 130px;
+    height: 150px;
+  }
+  .journey-sprite,
+  .sprite-ironman .journey-sprite,
+  .sprite-optimus .journey-sprite {
+    width: 128px;
+    height: 128px;
+  }
+  .sprite-batman .journey-sprite {
+    width: 128px;
+    height: 128px;
+  }
+  .sprite-hulk .journey-sprite {
+    width: 138px;
+    height: 138px;
+  }
+  .sprite-webhero .journey-sprite {
+    width: 138px;
+    height: 138px;
+  }
+  .sprite-companion {
+    display: none;
+  }
+  .team-scene .sprite-journey {
+    width: 82px;
+    height: 100px;
+  }
+  .comic-bubble {
+    max-width: 150px;
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+  .team-scene .journey-sprite,
+  .team-scene .team-ironman .journey-sprite,
+  .team-scene .team-optimus .journey-sprite,
+  .team-scene .team-hulk .journey-sprite,
+  .team-scene .team-webhero .journey-sprite {
+    width: 82px;
+    height: 82px;
+  }
+  .team-scene .team-ironman {
+    left: 76%;
+    top: 4%;
+  }
+  .team-scene .team-batman {
+    left: 24%;
+    top: 17%;
+    width: 82px;
+    height: 100px;
+  }
+  .team-scene .team-batman .journey-sprite {
+    width: 72px;
+    height: 72px;
+  }
+  .team-scene .team-wolverine {
+    left: 3%;
+    bottom: 13%;
+  }
+  .team-scene .team-optimus {
+    left: 79%;
+    bottom: 10%;
+    width: 94px;
+  }
+  .team-scene .team-hulk {
+    left: 34%;
+    bottom: 12%;
+    width: 88px;
+  }
+  .team-scene .team-webhero {
+    left: 64%;
+    top: 27%;
+    width: 85px;
+  }
+  .team-scene .team-webhero .journey-sprite {
+    width: 85px;
+    height: 85px;
+  }
+  .team-scene .team-webhero::before {
+    left: 42px;
+  }
+  .sprite-journey:not(.sprite-companion) {
+    right: 4px;
+    bottom: 10px;
+    width: 118px;
+    height: 138px;
+  }
+  .sprite-journey .journey-label {
+    max-width: 128px;
+    right: 2px;
+  }
+  .sprite-motion .sprite-journey .journey-sprite {
+    transform: translate(
+      clamp(-18px, var(--travel-x), 0px),
+      clamp(-22px, var(--travel), 0px)
+    );
+  }
+  .sprite-journey.sprite-ironman {
+    right: 4px;
+    bottom: 18vh;
+    width: 118px;
+    height: 138px;
+  }
+  .sprite-journey.sprite-batman {
+    right: 4px;
+    bottom: 10px;
+  }
+  .sprite-journey.sprite-wolverine {
+    right: 4px;
+    bottom: 10px;
+  }
+  .sprite-journey.sprite-optimus {
+    right: 4px;
+    bottom: 10px;
+    width: 118px;
+  }
+  .sprite-journey.sprite-hulk {
+    right: 4px;
+    bottom: 10px;
+  }
+  .sprite-journey.sprite-webhero {
+    right: 4px;
+    bottom: 10px;
+  }
+  .journey-webline {
+    height: 100px;
+    top: -85px;
+    right: 58px;
+  }
+  .thruster-trail {
+    left: 14px;
+    bottom: 14px;
+    scale: 0.7;
+    transform-origin: bottom left;
+  }
+  .batarang-flight {
+    left: 2px;
+    top: 33px;
+  }
+  .journey-batarang {
+    width: 21px;
+    height: 13px;
+  }
+  .sprite-journey.sprite-wolverine::after {
+    left: 8px;
+    top: 46vh;
+    width: 31vw;
+    height: 3px;
+  }
+  .hulk-effects {
+    scale: 0.75;
+    transform-origin: bottom center;
+  }
+  .sprite-ironman {
+    bottom: 20vh;
+    right: 3vw;
+  }
+  .sprite-optimus {
+    width: 140px;
+  }
+  .journey-label {
+    font-size: 6px;
+    padding: 4px 6px;
+    bottom: -2px;
+  }
+  .sprite-ironman .journey-label {
+    bottom: -7px;
+  }
+  .journey-batarang {
+    width: 22px;
+    height: 14px;
+    left: -32px;
+  }
+  .journey-slash {
+    font-size: 42px;
+    right: 110px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprite-journey,
+  .journey-sprite,
+  .journey-slash {
+    animation: none !important;
+    transition: none !important;
+  }
+  .journey-sprite {
+    transform: none;
+  }
+  .thruster-trail,
+  .hulk-effects,
+  .journey-webline,
+  .journey-batarang,
+  .journey-slash i,
+  .journey-slash b,
+  .journey-slash em {
+    animation: none !important;
+  }
+}
