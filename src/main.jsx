@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-const portraitAsset = Object.values(import.meta.glob("../public/images/mithil-bhatt.webp", { eager: true, query: "?url", import: "default" }))[0];
+const portraitAsset = Object.values(
+  import.meta.glob("../public/images/mithil-bhatt.webp", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+)[0];
 import {
   ArrowDown,
   ArrowRight,
@@ -14,6 +20,13 @@ import {
   Radio,
   Layers3,
   MoveUpRight,
+  TrendingUp,
+  Stethoscope,
+  GraduationCap,
+  FlaskConical,
+  MapPinned,
+  BedDouble,
+  ScanEye,
 } from "lucide-react";
 import "./style.css";
 import SpriteJourney from "./SpriteJourney";
@@ -27,6 +40,7 @@ const projects = [
     description:
       "A secure backend powering an interactive investment experience, with REST APIs, authentication, real-time in-app chat and push notifications.",
     mark: "IP",
+    icon: TrendingUp,
     tone: "lime",
   },
   {
@@ -37,36 +51,62 @@ const projects = [
     description:
       "A multi-role platform for doctors, staff and patients, bringing patient management, treatments, reporting and mobile-ready APIs together.",
     mark: "CM",
+    icon: Stethoscope,
     tone: "blue",
   },
   {
     n: "03",
+    title: "Tuition Management System",
+    type: "EDUCATION / MANAGEMENT PLATFORM",
+    stack: "Laravel · MySQL · REST APIs",
+    description:
+      "A tuition management system with separate portals for administrators, faculty and students. Admins can manage attendance and tests; faculty can mark attendance for their batches and record exam results; students can view their attendance and test records.",
+    mark: "TM",
+    icon: GraduationCap,
+    tone: "pink",
+  },
+  {
+    n: "04",
     title: "Chemical Manufacturing",
     type: "OPERATIONS / BACKEND",
     stack: "Laravel · MySQL",
     description:
       "A private manufacturing system for product inquiries, price tracking, and administration of products, users and sales information.",
     mark: "CH",
+    icon: FlaskConical,
     tone: "orange",
   },
   {
-    n: "04",
+    n: "05",
+    title: "Ghana Tourism",
+    type: "TRAVEL / BOOKING PLATFORM",
+    stack: "Laravel · React Native · MySQL",
+    description:
+      "A tourism booking platform for Ghana where travelers can explore and book hotels, resorts and travel packages across web and mobile, supported by destination listings, booking management and REST APIs.",
+    mark: "GT",
+    icon: MapPinned,
+    tone: "purple",
+  },
+  {
+    n: "06",
     title: "StayFinder",
     type: "HOSPITALITY / WEB APP",
     stack: "Django · MySQL",
     description:
-      "A freelance hostel discovery and booking platform built with a secure Django backend and a responsive user interface.",
+      "A hostel discovery and booking platform built with a secure Django backend and a responsive user interface.",
     mark: "SF",
+    icon: BedDouble,
     tone: "purple",
   },
   {
-    n: "05",
+    n: "07",
     title: "Computer Vision Assistant",
     type: "EXPERIMENT / COMPUTER VISION",
     stack: "Python · OpenCV",
     description:
       "A gesture-based computer control application using OpenCV hand tracking to translate physical gestures into system interactions.",
     mark: "CV",
+    icon: ScanEye,
     tone: "pink",
   },
 ];
@@ -94,9 +134,25 @@ const services = [
 ];
 const stack = [
   ["Languages", "PHP", "JavaScript", "Python", "Java", "SQL"],
-  ["Frameworks", "Laravel", "Django", "Express.js", "Flask","Node"],
+  [
+    "Frameworks",
+    "Laravel",
+    "Django",
+    "Express.js",
+    "Flask",
+    "NodeJs",
+    "ReactJs",
+  ],
   ["Data & backend", "MySQL", "MongoDB", "REST APIs", "Socket.IO"],
-  ["Tools & systems", "Git", "GitHub", "Firebase / FCM", "OpenCV"],
+  [
+    "Tools & systems",
+    "Git",
+    "GitHub",
+    "Firebase / FCM",
+    "OpenCV",
+    "Docker",
+    "Linux",
+  ],
 ];
 
 function App() {
@@ -104,20 +160,6 @@ function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [scroll, setScroll] = useState(0);
   useEffect(() => {
-    let revealScrollTimer;
-    const onClawReveal = () => {
-      const rows = [...document.querySelectorAll(".project-row")];
-      const current = rows.findIndex((row) => row.classList.contains("expanded"));
-      const next = (current + 1) % rows.length;
-      setActiveProject(next);
-      revealScrollTimer = window.setTimeout(() => {
-        rows[next]?.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-          block: "center",
-        });
-      }, 160);
-    };
-    window.addEventListener("portfolio:claw-reveal", onClawReveal);
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -137,8 +179,6 @@ function App() {
       );
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      window.removeEventListener("portfolio:claw-reveal", onClawReveal);
-      window.clearTimeout(revealScrollTimer);
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
@@ -217,7 +257,9 @@ function App() {
               </a>
               <a
                 className="pill secondary"
-                href="mailto:mithildbhatt@gmail.com"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=mithildbhatt%40gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Get in touch <ArrowRight size={18} />
               </a>
@@ -259,8 +301,14 @@ function App() {
                 <em>curiosity.</em>
               </h2>
               <div className="portrait-frame">
-                <img src={portraitAsset} alt="Mithil Bhatt smiling" loading="lazy" />
-                <span className="portrait-caption">THE PERSON BEHIND THE CODE <span>↗</span></span>
+                <img
+                  src={portraitAsset}
+                  alt="Mithil Bhatt smiling"
+                  loading="lazy"
+                />
+                <span className="portrait-caption">
+                  THE PERSON BEHIND THE CODE <span>↗</span>
+                </span>
                 <span className="portrait-sticker">✳</span>
               </div>
             </div>
@@ -306,7 +354,7 @@ function App() {
             <div className="project-list">
               {projects.map((p, i) => (
                 <article
-                  className={`project-row reveal ${activeProject === i ? "expanded" : ""}`}
+                  className={`project-row ${activeProject === i ? "expanded" : ""}`}
                   key={p.n}
                 >
                   <button
@@ -316,9 +364,11 @@ function App() {
                       setActiveProject(activeProject === i ? null : i)
                     }
                   >
-                    <span className="project-num">{p.n} / 05</span>
+                    <span className="project-num">
+                      {p.n} / {String(projects.length).padStart(2, "0")}
+                    </span>
                     <span className={`project-art ${p.tone}`}>
-                      <span>{p.mark}</span>
+                      <p.icon aria-hidden="true" strokeWidth={1.7} />
                       <i>✳</i>
                     </span>
                     <span className="project-meta">
@@ -460,7 +510,12 @@ function App() {
                 <em>happen.</em>
                 <span className="contact-asterisk">✳</span>
               </h2>
-              <a className="email-link" href="mailto:mithildbhatt@gmail.com">
+              <a
+                className="email-link"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=mithildbhatt%40gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 mithildbhatt@gmail.com <ArrowUpRight size={30} />
               </a>
             </div>

@@ -474,6 +474,17 @@ button {
   position: relative;
   z-index: 1;
 }
+.project-art > svg {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  color: #172016;
+  transition: transform 0.35s ease;
+}
+.project-main:hover .project-art > svg {
+  transform: scale(1.12);
+}
 .project-art i {
   position: absolute;
   font-style: normal;
@@ -557,8 +568,10 @@ button {
     padding 0.4s;
   padding-left: calc(8% + 140px);
 }
-.expanded .project-detail {
-  max-height: 200px;
+.project-row:hover .project-detail,
+.project-row:focus-within .project-detail,
+.project-row.expanded .project-detail {
+  max-height: 500px;
   padding-bottom: 32px;
 }
 .project-detail p {
@@ -1041,8 +1054,10 @@ button {
     padding-left: 0;
     display: block;
   }
-  .expanded .project-detail {
-    max-height: 250px;
+  .project-row:hover .project-detail,
+  .project-row:focus-within .project-detail,
+  .project-row.expanded .project-detail {
+    max-height: 500px;
   }
   .project-detail p {
     font-size: 13px;
@@ -1160,6 +1175,57 @@ button {
   .email-link {
     font-size: 17px;
   }
+}
+/* Fluid layout adjustments for tablets, compact phones, and short landscape screens. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .header-inner { gap: 18px; }
+  .nav { gap: clamp(12px, 2vw, 20px); font-size: 10px; }
+  .nav-contact { padding: 11px 13px; gap: 10px; }
+  .hero { height: auto; min-height: max(760px, 100svh); }
+  .hero h1 { font-size: clamp(64px, 8.6vw, 82px); }
+  .about-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 6%; }
+  .project-main { grid-template-columns: 38px 74px minmax(0, 1fr) 38px; gap: 14px; }
+  .project-art { width: 74px; height: 74px; }
+  .project-detail { padding-left: 126px; }
+}
+@media (max-width: 700px) {
+  .hero { min-height: max(720px, 100svh); padding-bottom: 24px; }
+  .hero-content { margin-top: clamp(52px, 10vh, 95px); }
+  .hero h1 { font-size: clamp(43px, 10.8vw, 76px); overflow-wrap: anywhere; }
+  .hero-actions { gap: 9px; }
+  .pill { padding: 14px 17px; gap: 18px; font-size: 13px; }
+  .service-grid { grid-template-columns: 1fr 1fr; }
+  .service { min-width: 0; }
+  .project-main { grid-template-columns: 24px 54px minmax(0, 1fr) 30px; gap: 8px; }
+  .project-meta { min-width: 0; overflow-wrap: anywhere; }
+  .project-meta strong { font-size: clamp(17px, 5vw, 24px); }
+  .project-meta small { letter-spacing: .08em; overflow-wrap: anywhere; }
+  .contact-content h2 { font-size: clamp(54px, 12vw, 88px); overflow-wrap: anywhere; }
+  .email-link { max-width: 100%; gap: clamp(10px, 4vw, 25px); font-size: clamp(15px, 4vw, 22px); overflow-wrap: anywhere; }
+  .footer { justify-content: center; text-align: center; }
+  .footer > span:first-child { margin-right: auto; }
+}
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 32px); }
+  .brand { gap: 7px; font-size: 11px; }
+  .brand-mark { width: 40px; font-size: 24px; }
+  .service-grid, .stack-grid { grid-template-columns: 1fr; }
+  .service { min-height: 145px; }
+  .stack-card { min-height: 0; padding: 24px; }
+  .stack-card h3 { margin: 28px 0 18px; }
+  .project-main { grid-template-columns: 20px 44px minmax(0, 1fr) 28px; gap: 6px; }
+  .project-art { width: 44px; height: 50px; }
+  .project-meta strong { font-size: 17px; }
+  .email-link { font-size: 15px; }
+  .footer { align-items: center; }
+  .footer > span:first-child { margin-right: 0; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .header-inner { height: 64px; }
+  .hero { height: auto; min-height: 680px; padding-top: 100px; }
+  .hero-content { margin-top: 34px; }
+  .hero-bottom { margin-top: 46px; }
+  .character-sticky { position: relative; top: auto; height: 75vh; min-height: 230px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

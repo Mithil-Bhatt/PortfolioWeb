@@ -22,7 +22,7 @@ const scenes = [
     key: "batman",
     selector: "#about",
     label: "ON NIGHT WATCH FOR YOUR PRODUCT",
-    asset: () => import("../public/sprites/night-guardian.webp").then((module) => module.default),
+    asset: () => import("../public/sprites/night-guardian-v2.webp").then((module) => module.default),
   },
   {
     key: "wolverine",
@@ -254,7 +254,7 @@ export default function SpriteJourney() {
   useEffect(() => {
     if (!nightWatch) return;
     document.documentElement.classList.add("night-watch");
-    const timer = window.setTimeout(() => setNightWatch(false), 2200);
+    const timer = window.setTimeout(() => setNightWatch(false), 2800);
     return () => {
       window.clearTimeout(timer);
       document.documentElement.classList.remove("night-watch");
@@ -263,13 +263,31 @@ export default function SpriteJourney() {
   useEffect(() => {
     if (!clawing) return;
     document.documentElement.classList.add("claw-reveal");
-    const revealTimer = window.setTimeout(() => {
-      window.dispatchEvent(new Event("portfolio:claw-reveal"));
-    }, 520);
-    const endTimer = window.setTimeout(() => setClawing(false), 1700);
+    let tearLayer;
+    const tearTimer = window.setTimeout(() => {
+      const source = document.querySelector("#root");
+      if (!source || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      tearLayer = document.createElement("div");
+      tearLayer.className = "claw-page-tear";
+      document.body.append(tearLayer);
+      const bounds = tearLayer.getBoundingClientRect();
+      for (const side of ["top", "right", "bottom", "left"]) {
+        const piece = document.createElement("div");
+        piece.className = `claw-page-piece claw-page-${side}`;
+        const copy = source.cloneNode(true);
+        copy.removeAttribute("id");
+        copy.classList.add("claw-page-copy");
+        copy.style.top = `${-window.scrollY - bounds.top}px`;
+        copy.style.left = `${-bounds.left}px`;
+        piece.append(copy);
+        tearLayer.append(piece);
+      }
+    }, 1080);
+    const endTimer = window.setTimeout(() => setClawing(false), 2150);
     return () => {
-      window.clearTimeout(revealTimer);
+      window.clearTimeout(tearTimer);
       window.clearTimeout(endTimer);
+      tearLayer?.remove();
       document.documentElement.classList.remove("claw-reveal");
     };
   }, [clawing]);
@@ -371,8 +389,33 @@ export default function SpriteJourney() {
     );
   return (
     <div className={`sprite-motion ${scrolling ? "scrolling" : "idle"}`}>
+      {nightWatch && createPortal(
+        <div className="bat-signal-screen" aria-hidden="true">
+          <span className="bat-signal-beam" />
+          <span className="bat-signal-light">
+            <svg viewBox="0 0 240 120" focusable="false" aria-hidden="true">
+              <path d="M120 25 109 8 104 31C79 24 48 14 0 10c18 15 25 31 23 48 13-12 26-10 38 7 12-13 22-9 33 13 10-9 18-4 26 21 8-25 16-30 26-21 11-22 21-26 33-13 12-17 25-19 38-7-2-17 5-33 23-48-48 4-79 14-104 21L131 8z" />
+            </svg>
+          </span>
+        </div>,
+        document.body,
+      )}
       {clawing && createPortal(
-        <div className="claw-screen" aria-hidden="true"><i /><i /><i /></div>,
+        <div className="claw-screen" aria-hidden="true">
+          <svg className="claw-marks" viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
+            <g className="claw-pass claw-pass-right">
+              <path pathLength="1" d="M 244 270 L 690 716" />
+              <path pathLength="1" d="M 277 249 L 723 695" />
+              <path pathLength="1" d="M 310 228 L 756 674" />
+            </g>
+            <g className="claw-pass claw-pass-left">
+              <path pathLength="1" d="M 756 270 L 310 716" />
+              <path pathLength="1" d="M 723 249 L 277 695" />
+              <path pathLength="1" d="M 690 228 L 244 674" />
+            </g>
+            <path className="claw-tear-seam" pathLength="1" d="M 244 270 L 690 716 M 310 228 L 756 674" />
+          </svg>
+        </div>,
         document.body,
       )}
       {transforming && createPortal(

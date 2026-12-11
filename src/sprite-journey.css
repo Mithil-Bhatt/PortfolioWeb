@@ -67,19 +67,101 @@
   overflow: hidden;
   pointer-events: none;
 }
-.claw-screen i {
+.claw-marks {
   position: absolute;
-  left: -5vw;
-  top: 34%;
-  width: 72vw;
-  height: 5px;
-  background: linear-gradient(90deg, transparent, #f6fff2 14%, #d7ff9a 78%, transparent);
-  box-shadow: 0 0 12px 3px #c5f367aa, 0 0 35px #f4fff5aa;
-  transform: translateX(-85vw) rotate(-16deg);
-  animation: claw-sweep .72s cubic-bezier(.2,.7,.2,1) forwards;
+  width: min(70vw, 620px);
+  height: min(70vw, 620px);
+  max-height: 75vh;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(1px 2px 1px #050808) drop-shadow(0 0 5px #b7d2d0);
 }
-.claw-screen i:nth-child(2) { top: 45%; animation-delay: .09s; }
-.claw-screen i:nth-child(3) { top: 56%; animation-delay: .18s; }
+.claw-pass path {
+  fill: none;
+  stroke: #d2e0dd;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: claw-cut .7s cubic-bezier(.35,0,.1,1) both;
+}
+.claw-pass-right path:nth-child(2), .claw-pass-left path:nth-child(2) { animation-delay: .06s; }
+.claw-pass-right path:nth-child(3), .claw-pass-left path:nth-child(3) { animation-delay: .12s; }
+.claw-pass-left path { animation-delay: .72s; }
+.claw-pass-left path:nth-child(2) { animation-delay: .78s; }
+.claw-pass-left path:nth-child(3) { animation-delay: .84s; }
+.claw-tear-seam {
+  fill: none;
+  stroke: #030606;
+  stroke-width: 8;
+  stroke-linecap: square;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: claw-open .7s ease-in-out 1.35s both;
+}
+.claw-page-tear {
+  position: fixed;
+  width: min(70vw, 620px);
+  height: min(70vw, 620px);
+  max-height: 75vh;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 71;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent 47%, #020505 49%, #020505 51%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, #020505 49%, #020505 51%, transparent 53%);
+}
+.claw-page-piece {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: claw-piece-pull 1.07s cubic-bezier(.2,.65,.25,1) both;
+}
+.claw-page-top {
+  clip-path: polygon(18% 18%, 82% 18%, 50% 50%);
+  --claw-pull-x: 0px;
+  --claw-pull-y: -28px;
+}
+.claw-page-left {
+  clip-path: polygon(18% 18%, 50% 50%, 18% 82%);
+  --claw-pull-x: -28px;
+  --claw-pull-y: 0px;
+}
+.claw-page-right {
+  clip-path: polygon(82% 18%, 82% 82%, 50% 50%);
+  --claw-pull-x: 28px;
+  --claw-pull-y: 0px;
+}
+.claw-page-bottom {
+  clip-path: polygon(18% 82%, 50% 50%, 82% 82%);
+  --claw-pull-x: 0px;
+  --claw-pull-y: 28px;
+}
+.claw-page-copy {
+  position: absolute;
+  width: 100vw;
+  min-height: 100vh;
+}
+@keyframes claw-piece-pull {
+  0%, 12% { transform: translate(0, 0); }
+  58% { transform: translate(var(--claw-pull-x), var(--claw-pull-y)); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes claw-cut {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  10% { opacity: 1; }
+  65% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes claw-open {
+  0%, 8% { stroke-dashoffset: 1; opacity: 0; }
+  25% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
 .web-connect-screen {
   position: fixed;
   inset: 0;
@@ -174,48 +256,65 @@
 .claw-reveal .project-row.expanded {
   animation: claw-card-flash .9s ease-out .5s both;
 }
-@keyframes claw-sweep {
-  0% { transform: translateX(-85vw) rotate(-16deg); opacity: 0; }
-  12%, 80% { opacity: 1; }
-  100% { transform: translateX(155vw) rotate(-16deg); opacity: 0; }
-}
 @keyframes claw-card-flash {
   0% { box-shadow: inset 0 0 0 0 #c5f36700; }
   40% { box-shadow: inset 0 0 0 3px #c5f367, 0 0 30px #c5f36777; }
   100% { box-shadow: inset 0 0 0 0 #c5f36700; }
 }
-.night-watch body::after {
-  content: "";
+.bat-signal-screen {
   position: fixed;
   inset: 0;
-  z-index: 70;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(circle 310px at 50% 48%, #03060900 0 64%, #03060999 100%);
-  animation: night-spotlight 2.2s ease-in-out both;
+  background: #02060ce8;
+  animation: signal-nightfall 2.8s ease-in-out both;
 }
-.night-watch body::before {
-  content: "";
-  position: fixed;
-  top: 24%;
-  left: 0;
-  z-index: 71;
-  width: min(440px, 45vw);
-  aspect-ratio: 2.5;
-  background: #a9d76b;
-  clip-path: polygon(0 48%, 8% 35%, 17% 46%, 25% 31%, 34% 44%, 42% 25%, 46% 34%, 47% 12%, 50% 24%, 53% 12%, 54% 34%, 58% 25%, 66% 44%, 75% 31%, 83% 46%, 92% 35%, 100% 48%, 83% 54%, 69% 61%, 57% 55%, 50% 72%, 43% 55%, 31% 61%, 17% 54%);
-  filter: drop-shadow(0 0 12px #c5f367) drop-shadow(0 0 26px #c5f367aa);
-  pointer-events: none;
-  animation: bat-shadow-sweep 1.35s ease-in-out .15s both;
+.bat-signal-beam {
+  position: absolute;
+  left: 50%;
+  bottom: -28vh;
+  width: min(110vw, 1100px);
+  height: 90vh;
+  transform: translateX(-50%);
+  background: linear-gradient(0deg, #f5eec527, #f5eec510 62%, transparent);
+  clip-path: polygon(42% 100%, 58% 100%, 80% 0, 20% 0);
+  filter: blur(24px);
+  animation: signal-beam 2.8s ease-in-out both;
 }
-@keyframes night-spotlight {
+.bat-signal-light {
+  position: relative;
+  width: clamp(210px, 38vw, 470px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: clamp(5px, .8vw, 10px) solid #e9dda9;
+  border-radius: 50%;
+  background: radial-gradient(circle at 43% 35%, #fffbe0 0%, #f0e5ae 49%, #b8ad79 82%, #756d4d 100%);
+  box-shadow: 0 0 0 3px #1c2527, 0 0 50px 15px #fff7c799, 0 0 150px 55px #efe6ad66;
+  animation: signal-ignite 2.8s cubic-bezier(.18,.8,.22,1) both;
+}
+.bat-signal-light svg {
+  width: 77%;
+  height: 50%;
+  fill: #10191e;
+  filter: drop-shadow(0 2px 3px #484c45aa);
+}
+@keyframes signal-nightfall {
   0%, 100% { opacity: 0; }
-  23%, 73% { opacity: 1; }
+  15%, 77% { opacity: 1; }
 }
-@keyframes bat-shadow-sweep {
-  0% { transform: translate(-110%, 8vh) rotate(-10deg) scale(.7); opacity: 0; }
-  18% { opacity: 1; }
-  82% { opacity: 1; }
-  100% { transform: translate(120vw, -4vh) rotate(8deg) scale(1.2); opacity: 0; }
+@keyframes signal-beam {
+  0%, 12%, 100% { opacity: 0; }
+  35%, 75% { opacity: 1; }
+}
+@keyframes signal-ignite {
+  0%, 14% { opacity: 0; transform: scale(.65); filter: blur(14px); }
+  35% { opacity: 1; transform: scale(1.05); filter: blur(0); }
+  48%, 73% { opacity: 1; transform: scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: scale(1.08); filter: blur(3px); }
 }
 .sprite-ironman.booting::after {
   content: "";
@@ -270,13 +369,15 @@
 @media (prefers-reduced-motion: reduce) {
   .transform-screen { display: none; }
   .web-connect-screen { display: none; }
+  .claw-screen { display: none; }
+  .claw-page-tear { display: none; }
   .hulk-smash body::after { display: none; }
   .sprite-ironman.booting::after,
   .iron-boot body::after,
   .iron-boot .project-row,
-  .night-watch body::before,
-  .night-watch body::after,
-  .claw-screen i,
+  .bat-signal-screen,
+  .bat-signal-light,
+  .claw-screen,
   .claw-reveal .project-row.expanded,
   .transform-screen span,
   .web-connected,
@@ -285,6 +386,7 @@
   .hulk-smash .progress,
   .hulk-smash .sprite-journey,
   .sprite-motion .sprite-hulk.smashing .journey-sprite { animation: none !important; }
+  .bat-signal-beam { display: none; }
 }
 .team-scene {
   position: absolute;
@@ -1106,14 +1208,17 @@
     left: 42px;
   }
   .sprite-journey:not(.sprite-companion) {
-    right: 4px;
-    bottom: 10px;
+    right: 22px;
+    bottom: 32px;
     width: 118px;
     height: 138px;
   }
   .sprite-journey .journey-label {
-    max-width: 128px;
-    right: 2px;
+    width: max-content;
+    max-width: min(170px, 46vw);
+    right: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
   .sprite-motion .sprite-journey .journey-sprite {
     transform: translate(
@@ -1122,31 +1227,31 @@
     );
   }
   .sprite-journey.sprite-ironman {
-    right: 4px;
+    right: 22px;
     bottom: 18vh;
     width: 118px;
     height: 138px;
   }
   .sprite-journey.sprite-batman {
-    right: 4px;
-    bottom: 10px;
+    right: 22px;
+    bottom: 32px;
   }
   .sprite-journey.sprite-wolverine {
-    right: 4px;
-    bottom: 10px;
+    right: 22px;
+    bottom: 32px;
   }
   .sprite-journey.sprite-optimus {
-    right: 4px;
-    bottom: 10px;
+    right: 22px;
+    bottom: 32px;
     width: 118px;
   }
   .sprite-journey.sprite-hulk {
-    right: 4px;
-    bottom: 10px;
+    right: 22px;
+    bottom: 32px;
   }
   .sprite-journey.sprite-webhero {
-    right: 4px;
-    bottom: 10px;
+    right: 22px;
+    bottom: 32px;
   }
   .journey-webline {
     height: 100px;
@@ -1185,9 +1290,9 @@
     width: 140px;
   }
   .journey-label {
-    font-size: 6px;
-    padding: 4px 6px;
-    bottom: -2px;
+    font-size: 9px;
+    padding: 6px 8px;
+    bottom: -6px;
   }
   .sprite-ironman .journey-label {
     bottom: -7px;
@@ -1200,6 +1305,134 @@
   .journey-slash {
     font-size: 42px;
     right: 110px;
+  }
+}
+@media (max-width: 420px) {
+  .sprite-journey:not(.sprite-companion) {
+    width: 88px;
+    height: 104px;
+    right: 18px;
+    bottom: 36px;
+  }
+  .sprite-journey:not(.sprite-companion) .journey-sprite {
+    width: 96px;
+    height: 96px;
+  }
+  .sprite-journey .journey-label {
+    max-width: min(150px, 48vw);
+    font-size: 8px;
+    letter-spacing: .05em;
+  }
+  .sprite-journey.sprite-ironman { right: 18px; }
+  .team-scene .sprite-journey { display: flex; }
+  .team-scene .sprite-companion {
+    display: flex;
+    width: clamp(64px, 19vw, 76px);
+    height: clamp(72px, 22vw, 88px);
+  }
+  .team-scene .sprite-companion .journey-sprite {
+    width: clamp(64px, 19vw, 76px);
+    height: clamp(64px, 19vw, 76px);
+  }
+  .team-scene .team-batman { left: 4%; top: 18%; }
+  .team-scene .team-ironman { left: auto; right: 4%; top: 15%; }
+  .team-scene .team-webhero { left: auto; right: 4%; top: 38%; }
+  .team-scene .team-wolverine { left: 4%; top: 69%; bottom: auto; }
+  .team-scene .team-hulk { left: 40%; top: 69%; bottom: auto; }
+  .team-scene .team-optimus { left: auto; right: 4%; top: 69%; bottom: auto; }
+  .team-scene .comic-bubble {
+    width: max-content;
+    max-width: min(170px, 48vw);
+    padding: 8px 10px;
+    font-size: 9px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .team-scene .sprite-journey {
+    filter: none;
+  }
+  /* Put each bubble in open space while keeping it within the phone viewport. */
+  .team-scene .team-webhero .comic-bubble {
+    top: calc(100% + 7px);
+    bottom: auto;
+  }
+  .team-scene .team-batman .comic-bubble {
+    left: calc(100% + 8px);
+    top: -18px;
+    bottom: auto;
+    transform: translate(0, 8px) rotate(-3deg) scale(.9);
+  }
+  .team-scene .team-ironman .comic-bubble {
+    top: 18px;
+    bottom: auto;
+    right: calc(100% + 6px);
+    max-width: min(145px, 40vw);
+  }
+  .team-scene .team-ironman:hover .comic-bubble,
+  .team-scene .team-ironman:focus-within .comic-bubble,
+  .team-scene .team-ironman .comic-bubble.is-speaking {
+    transform: translate(0, 0) rotate(3deg) scale(1);
+  }
+  .team-scene .team-batman:hover .comic-bubble,
+  .team-scene .team-batman:focus-within .comic-bubble,
+  .team-scene .team-batman .comic-bubble.is-speaking {
+    transform: translate(0, 0) rotate(-3deg) scale(1);
+  }
+  .team-scene .team-webhero .comic-bubble {
+    left: auto;
+    right: 0;
+    transform: translate(0, 8px) rotate(3deg) scale(.9);
+  }
+  .team-scene .team-webhero:hover .comic-bubble,
+  .team-scene .team-webhero:focus-within .comic-bubble,
+  .team-scene .team-webhero .comic-bubble.is-speaking {
+    transform: translate(0, 0) rotate(3deg) scale(1);
+  }
+  .team-scene .team-webhero .comic-bubble::after {
+    top: -14px;
+    bottom: auto;
+    transform: translateX(-50%) rotate(225deg);
+  }
+  .team-scene .team-ironman .comic-bubble::after {
+    left: auto;
+    right: -12px;
+    top: 18px;
+    bottom: auto;
+    transform: rotate(-45deg);
+  }
+  .team-scene .team-batman .comic-bubble::after {
+    left: -12px;
+    top: 18px;
+    bottom: auto;
+    transform: rotate(135deg);
+  }
+  .team-scene .team-wolverine .comic-bubble {
+    left: 0;
+    bottom: calc(100% + 55px);
+    transform: translate(0, 8px) rotate(-3deg) scale(.9);
+  }
+  .team-scene .team-wolverine .comic-bubble::after {
+    left: 24%;
+  }
+  .team-scene .team-wolverine:hover .comic-bubble,
+  .team-scene .team-wolverine:focus-within .comic-bubble,
+  .team-scene .team-wolverine .comic-bubble.is-speaking {
+    transform: translate(0, 0) rotate(-3deg) scale(1);
+  }
+  .team-scene .team-hulk .comic-bubble,
+  .team-scene .team-optimus .comic-bubble {
+    bottom: calc(100% + 62px);
+  }
+  .team-scene .team-optimus .comic-bubble {
+    right: 0;
+  }
+  .team-scene .team-optimus .comic-bubble::after {
+    left: 80%;
+  }
+  .team-scene .team-optimus:hover .comic-bubble,
+  .team-scene .team-optimus:focus-within .comic-bubble,
+  .team-scene .team-optimus .comic-bubble.is-speaking {
+    transform: translate(0, 0) rotate(3deg) scale(1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
