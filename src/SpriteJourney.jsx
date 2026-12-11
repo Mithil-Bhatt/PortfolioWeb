@@ -85,11 +85,11 @@ function getScene() {
 
 function frameFor(key, progress) {
   const frame = Math.min(7, Math.floor(progress * 8));
-  if (key === "ironman") return [2, 2, 3, 3, 4, 5, 6, 7][frame];
+  if (key === "ironman") return frame;
   return frame;
 }
 
-function Sprite({ item, progress = 0, companion = false, className = "", speech, speaking, onToggleSpeech, onActivate, activateLabel, booting = false, smashing = false }) {
+function Sprite({ item, progress = 0, companion = false, className = "", position, speech, speaking, onToggleSpeech, onActivate, activateLabel, booting = false, smashing = false }) {
   const frame = frameFor(item.key, progress);
   const col = frame % 4;
   const row = Math.floor(frame / 4);
@@ -110,6 +110,7 @@ function Sprite({ item, progress = 0, companion = false, className = "", speech,
   return (
     <div
       className={`sprite-journey sprite-${item.key} ${companion ? "sprite-companion" : ""} ${className} ${booting ? "booting" : ""} ${smashing ? "smashing" : ""} ${activeThrow ? "batman-throwing" : ""} ${slam ? "hulk-impact" : ""}`}
+      style={position ? { left: position.left, top: position.top, right: "auto", bottom: "auto" } : undefined}
       aria-hidden={onActivate ? undefined : true}
     >
       {item.key === "ironman" && !companion && (
@@ -203,6 +204,42 @@ export default function SpriteJourney() {
   });
   const [loadedAssets, setLoadedAssets] = useState({});
   const [scrolling, setScrolling] = useState(false);
+  const [teamPositions, setTeamPositions] = useState({});
+  useEffect(() => {
+    if (scene.key !== "team") return;
+    const section = document.querySelector("#contact");
+    const intro = section?.querySelector(".contact-intro");
+    const heading = section?.querySelector(".contact-content h2");
+    const email = section?.querySelector(".email-link");
+    const footer = section?.querySelector(".footer");
+    if (!section || !intro || !heading || !email || !footer) return;
+    const update = () => {
+      const area = section.getBoundingClientRect();
+      const a = intro.getBoundingClientRect();
+      const h = heading.getBoundingClientRect();
+      const e = email.getBoundingClientRect();
+      const f = footer.getBoundingClientRect();
+      const mobile = area.width <= 700;
+      const size = mobile
+        ? Math.max(70, Math.min(92, area.width * .19))
+        : Math.max(100, Math.min(150, area.width * .08));
+      const x = (value) => Math.max(12, Math.min(area.width - size - 12, value - area.left));
+      const y = (value) => value - area.top;
+      const lower = y(f.top) - size - (mobile ? 24 : 16);
+      setTeamPositions({
+        batman: { left: x(a.left + a.width * .22), top: y(a.top) - size - 4 },
+        webhero: { left: x(h.left + h.width * .55), top: y(h.top) - size * .72 },
+        ironman: { left: x(area.right - size - 20), top: y(h.top) - size * .95 },
+        wolverine: { left: x(e.left + e.width * .18), top: lower },
+        hulk: { left: x(area.left + area.width * .5 - size * .5), top: lower },
+        optimus: { left: x(area.right - size - 20), top: lower },
+      });
+    };
+    const observer = new ResizeObserver(update);
+    [section, intro, heading, email, footer].forEach((node) => observer.observe(node));
+    update();
+    return () => observer.disconnect();
+  }, [scene.key]);
   useEffect(() => {
     const keys = scene.key === "team" ? scenes.map((item) => item.key) : [scene.key, scene.secondary?.key].filter(Boolean);
     keys.forEach((key) => {
@@ -379,6 +416,7 @@ export default function SpriteJourney() {
             }
             companion
             className={`team-${item.key}`}
+            position={teamPositions[item.key]}
             speech={crewLines[item.key]}
             speaking={speaking === item.key}
             onToggleSpeech={() => setSpeaking((current) => current === item.key ? null : item.key)}

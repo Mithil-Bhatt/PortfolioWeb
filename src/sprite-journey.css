@@ -473,7 +473,7 @@
 .team-ironman .comic-bubble.is-speaking {
   transform: translate(0, 0) rotate(3deg) scale(1);
 }
-.team-scene .journey-sprite {
+.team-scene .sprite-journey .journey-sprite {
   width: 150px;
   height: 150px;
   transform: none !important;
@@ -1433,6 +1433,49 @@
   .team-scene .team-optimus:focus-within .comic-bubble,
   .team-scene .team-optimus .comic-bubble.is-speaking {
     transform: translate(0, 0) rotate(3deg) scale(1);
+  }
+}
+@media (max-width: 700px) {
+  .team-scene .team-batman { top: 8%; }
+  .team-scene .team-ironman { top: 8%; }
+  .team-scene .team-webhero { top: 34%; }
+  .team-scene .team-wolverine,
+  .team-scene .team-hulk,
+  .team-scene .team-optimus {
+    top: auto;
+    bottom: 92px;
+  }
+  .team-scene .comic-bubble { max-width: min(150px, 42vw); }
+  .team-scene .team-wolverine .comic-bubble,
+  .team-scene .team-hulk .comic-bubble,
+  .team-scene .team-optimus .comic-bubble { bottom: calc(100% + 10px); }
+}
+/* The crew is positioned from the measured contact text and footer. */
+.team-scene .sprite-journey {
+  width: clamp(100px, 8vw, 150px);
+  height: clamp(100px, 8vw, 150px);
+}
+.team-scene .journey-sprite {
+  width: 100%;
+  height: 100%;
+}
+.team-scene .comic-bubble {
+  max-width: clamp(145px, 16vw, 215px);
+  font-size: clamp(10px, .8vw, 13px);
+}
+@media (max-width: 700px) {
+  .team-scene .sprite-journey,
+  .team-scene .sprite-companion {
+    width: clamp(70px, 19vw, 92px);
+    height: clamp(70px, 19vw, 92px);
+  }
+  .team-scene .sprite-journey .journey-sprite {
+    width: 100%;
+    height: 100%;
+  }
+  .team-scene .comic-bubble {
+    max-width: min(150px, 40vw);
+    font-size: clamp(9px, 2.4vw, 11px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

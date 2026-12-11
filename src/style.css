@@ -1176,6 +1176,19 @@ button {
     font-size: 17px;
   }
 }
+@media (max-width: 700px) {
+  .project-main {
+    grid-template-columns: 24px 48px minmax(0, 1fr) 30px;
+    column-gap: 12px;
+    min-width: 0;
+  }
+  .project-art { width: 48px; height: 54px; }
+  .project-art > svg { width: 25px; height: 25px; }
+  .project-meta { min-width: 0; }
+  .project-meta strong { line-height: 1.15; overflow-wrap: anywhere; }
+  .contact-content { padding-bottom: 185px; }
+  .footer { position: relative; z-index: 26; }
+}
 /* Fluid layout adjustments for tablets, compact phones, and short landscape screens. */
 @media (min-width: 701px) and (max-width: 900px) {
   .header-inner { gap: 18px; }
