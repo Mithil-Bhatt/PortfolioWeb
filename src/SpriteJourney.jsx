@@ -227,7 +227,7 @@ export default function SpriteJourney() {
       const y = (value) => value - area.top;
       const lower = y(f.top) - size - (mobile ? 24 : 16);
       setTeamPositions({
-        batman: { left: x(a.left + a.width * .22), top: y(a.top) - size - 4 },
+        batman: { left: x(a.left + a.width * .22), top: y(a.top) - size - 22 },
         webhero: { left: x(h.left + h.width * .55), top: y(h.top) - size * .72 },
         ironman: { left: x(area.right - size - 20), top: y(h.top) - size * .95 },
         wolverine: { left: x(e.left + e.width * .18), top: lower },
@@ -237,8 +237,26 @@ export default function SpriteJourney() {
     };
     const observer = new ResizeObserver(update);
     [section, intro, heading, email, footer].forEach((node) => observer.observe(node));
-    update();
-    return () => observer.disconnect();
+    let active = true;
+    const refresh = () => { if (active) update(); };
+    const firstFrame = requestAnimationFrame(refresh);
+    const settledFrame = requestAnimationFrame(() => requestAnimationFrame(refresh));
+    document.fonts?.ready.then(refresh);
+    window.addEventListener("load", refresh);
+    window.addEventListener("resize", refresh);
+    window.visualViewport?.addEventListener("resize", refresh);
+    section.querySelector(".contact-content")?.addEventListener("transitionend", refresh);
+    refresh();
+    return () => {
+      active = false;
+      observer.disconnect();
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(settledFrame);
+      window.removeEventListener("load", refresh);
+      window.removeEventListener("resize", refresh);
+      window.visualViewport?.removeEventListener("resize", refresh);
+      section.querySelector(".contact-content")?.removeEventListener("transitionend", refresh);
+    };
   }, [scene.key]);
   useEffect(() => {
     const keys = scene.key === "team" ? scenes.map((item) => item.key) : [scene.key, scene.secondary?.key].filter(Boolean);
