@@ -177,6 +177,13 @@ button {
   margin-left: 12px;
   font-size: 16px;
 }
+.hero-nerd-line {
+  margin: -14px 0 24px;
+  color: #c5f367;
+  font-size: clamp(14px, 1.35vw, 18px);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
 .hero h1,
 .section h2,
 .contact-content h2 {

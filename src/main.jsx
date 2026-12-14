@@ -47,7 +47,7 @@ const projects = [
     n: "02",
     title: "Clinic Management",
     type: "HEALTHCARE / PLATFORM",
-    stack: "Laravel · MySQL · REST APIs",
+    stack: "Laravel · MySQL · REST APIs · ReactJs",
     description:
       "A multi-role platform for doctors, staff and patients, bringing patient management, treatments, reporting and mobile-ready APIs together.",
     mark: "CM",
@@ -58,7 +58,7 @@ const projects = [
     n: "03",
     title: "Tuition Management System",
     type: "EDUCATION / MANAGEMENT PLATFORM",
-    stack: "Laravel · MySQL · REST APIs",
+    stack: "NodeJs · MySQL · REST APIs · ReactJs",
     description:
       "A tuition management system with separate portals for administrators, faculty and students. Admins can manage attendance and tests; faculty can mark attendance for their batches and record exam results; students can view their attendance and test records.",
     mark: "TM",
@@ -91,7 +91,7 @@ const projects = [
     n: "06",
     title: "StayFinder",
     type: "HOSPITALITY / WEB APP",
-    stack: "Django · MySQL",
+    stack: "Django · MySQL · ReactJs",
     description:
       "A hostel discovery and booking platform built with a secure Django backend and a responsive user interface.",
     mark: "SF",
@@ -240,6 +240,9 @@ function App() {
             <div className="hero-kicker">
               HELLO, I'M MITHIL <span>✳</span>
             </div>
+            <p className="hero-nerd-line">
+              A nerd who believes great code can be a kind of superpower.
+            </p>
             <h1>
               Building digital
               <br />
