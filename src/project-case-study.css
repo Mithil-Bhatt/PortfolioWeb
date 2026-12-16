@@ -1,0 +1,29 @@
+.project-case .case-eyebrow,.project-case .case-hero-heading>p,.project-case .case-section-number,.project-case .case-feature-grid svg,.project-case .case-flow-track svg{color:var(--case-accent)}
+.project-case .case-symbol,.project-case .case-outro{background:var(--case-accent)}
+.project-case .case-brand span,.project-case .case-hero h1 em{color:var(--case-accent)}
+.project-case .case-symbol,.project-case .case-outro .case-section-number{color:#111a0e}
+.project-case .case-hero h1{font-size:clamp(57px,6.2vw,119px);overflow-wrap:anywhere}
+.project-case .case-visual{background:radial-gradient(circle at 50% 47%,color-mix(in srgb,var(--case-accent) 26%,#1d2a1c),#192219 65%,#131b13 100%)}
+.project-case-panel{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%) rotate(-3deg);width:min(74%,410px);min-height:420px;background:#edf0e9;color:#142014;border:9px solid #111911;box-shadow:22px 32px 0 #0d150d66,0 22px 70px #0008;display:flex;flex-direction:column}
+.project-case-panel-top{display:flex;align-items:center;gap:13px;padding:22px;border-bottom:1px solid #c9d2c6;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.project-case-panel-top svg{color:#192619}.project-case-panel-top span:last-child{margin-left:auto;font-size:20px}
+.project-case-panel-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;gap:24px;padding:25px;background:var(--case-accent)}
+.project-case-panel-center strong{font-size:clamp(27px,2.4vw,43px);line-height:1.05;letter-spacing:-.06em}
+.project-case-panel-items{display:flex;gap:5px;padding:15px}.project-case-panel-items span{flex:1;min-width:0;text-align:center;border:1px solid #b4c1ad;padding:10px 3px;font-size:9px;font-weight:800;letter-spacing:.04em;overflow-wrap:anywhere}
+.project-case .case-flow-track span{border-color:var(--case-accent);color:#f1f2e8}
+.project-case .case-feature-grid article{min-width:0}
+.case-details{display:grid;grid-template-columns:24% 1fr;gap:48px;padding-top:128px;padding-bottom:128px;border-bottom:1px solid #334030}
+.case-details h2{font-size:clamp(42px,4vw,78px);letter-spacing:-.065em;line-height:1.04;margin:0 0 45px}
+.case-detail-list{border-top:1px solid #3a4936}
+.case-detail-list article{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:30px 0;border-bottom:1px solid #3a4936}
+.case-detail-list article>span{color:#a3b497;font-size:12px;letter-spacing:.12em;padding-top:7px}
+.case-detail-list h3{font-size:clamp(23px,2vw,34px);letter-spacing:-.035em;margin:0 0 12px}
+.case-detail-list p{max-width:730px;color:#afbbab;font-size:18px;line-height:1.7;margin:0}
+@media(max-width:900px){.project-case .case-hero h1{font-size:clamp(58px,9vw,100px)}}
+@media(max-width:900px){.case-details{grid-template-columns:1fr;gap:28px;padding-top:85px;padding-bottom:85px}}
+@media(max-width:600px){.project-case .case-hero-copy{min-height:0;padding-bottom:38px}.project-case .case-hero-heading{margin:80px 0 24px}.project-case .case-hero h1{font-size:clamp(50px,12vw,75px);line-height:.96}.project-case .case-visual{min-height:450px}.project-case-panel{width:min(72%,300px);min-height:325px;border-width:6px}.project-case-panel-top{padding:14px;font-size:10px}.project-case-panel-center{gap:13px}.project-case-panel-center svg{width:55px}.project-case-panel-center strong{font-size:27px}.project-case-panel-items{padding:8px;gap:3px}.project-case-panel-items span{font-size:7px;padding:8px 2px}.project-case .case-lede{overflow-wrap:anywhere}}
+@media(max-width:380px){.project-case .case-hero h1{font-size:48px}.project-case .case-hero-meta{grid-template-columns:1fr}.project-case .case-hero-meta div:nth-child(2){grid-row:auto;grid-column:auto}.project-case-panel{width:74%}}
+@media(max-width:600px){.case-detail-list article{grid-template-columns:30px 1fr;gap:12px}.case-detail-list p{font-size:16px}.case-details h2{margin-bottom:28px}}
+.case-study .case-hero-copy,.case-study .case-feature-content,.case-study .case-intro>div:last-child,.case-study .case-flow>div:last-child{min-width:0}
+@media(max-width:600px){.case-study:not(.project-case) .case-hero h1{font-size:clamp(43px,12vw,70px);overflow-wrap:anywhere}.case-study .case-hero-meta strong,.case-study .case-intro p,.case-study .case-flow-intro{overflow-wrap:anywhere}.case-study .case-outro a{white-space:normal}}
+@media(max-width:380px){.case-study .case-brand small{display:none}.project-case .case-hero h1{font-size:clamp(40px,12vw,48px)}}

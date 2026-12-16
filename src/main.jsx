@@ -30,6 +30,8 @@ import {
 } from "lucide-react";
 import "./style.css";
 import SpriteJourney from "./SpriteJourney";
+import InvestmentCaseStudy from "./InvestmentCaseStudy";
+import ProjectCaseStudy, { caseStudies } from "./ProjectCaseStudy";
 
 const projects = [
   {
@@ -42,6 +44,7 @@ const projects = [
     mark: "IP",
     icon: TrendingUp,
     tone: "lime",
+    slug: "investment-platform",
   },
   {
     n: "02",
@@ -53,6 +56,7 @@ const projects = [
     mark: "CM",
     icon: Stethoscope,
     tone: "blue",
+    slug: "clinic-management",
   },
   {
     n: "03",
@@ -64,6 +68,7 @@ const projects = [
     mark: "TM",
     icon: GraduationCap,
     tone: "pink",
+    slug: "tuition-management-system",
   },
   {
     n: "04",
@@ -75,6 +80,7 @@ const projects = [
     mark: "CH",
     icon: FlaskConical,
     tone: "orange",
+    slug: "chemical-manufacturing",
   },
   {
     n: "05",
@@ -86,6 +92,7 @@ const projects = [
     mark: "GT",
     icon: MapPinned,
     tone: "purple",
+    slug: "ghana-tourism",
   },
   {
     n: "06",
@@ -97,6 +104,7 @@ const projects = [
     mark: "SF",
     icon: BedDouble,
     tone: "purple",
+    slug: "stayfinder",
   },
   {
     n: "07",
@@ -108,6 +116,7 @@ const projects = [
     mark: "CV",
     icon: ScanEye,
     tone: "pink",
+    slug: "computer-vision-assistant",
   },
 ];
 const services = [
@@ -360,29 +369,14 @@ function App() {
                   className={`project-row ${activeProject === i ? "expanded" : ""}`}
                   key={p.n}
                 >
-                  <button
-                    className="project-main"
-                    aria-expanded={activeProject === i}
-                    onClick={() =>
-                      setActiveProject(activeProject === i ? null : i)
-                    }
-                  >
-                    <span className="project-num">
-                      {p.n} / {String(projects.length).padStart(2, "0")}
-                    </span>
-                    <span className={`project-art ${p.tone}`}>
-                      <p.icon aria-hidden="true" strokeWidth={1.7} />
-                      <i>✳</i>
-                    </span>
-                    <span className="project-meta">
-                      <small>{p.type}</small>
-                      <strong>{p.title}</strong>
-                      <span>{p.stack}</span>
-                    </span>
-                    <span className="project-arrow">
-                      <ArrowUpRight size={25} />
-                    </span>
-                  </button>
+                  {(
+                    <a className="project-main" href={`#/projects/${p.slug}`} aria-label={`View ${p.title} case study`}>
+                      <span className="project-num">{p.n} / {String(projects.length).padStart(2, "0")}</span>
+                      <span className={`project-art ${p.tone}`}><p.icon aria-hidden="true" strokeWidth={1.7} /><i>✳</i></span>
+                      <span className="project-meta"><small>{p.type}</small><strong>{p.title}</strong><span>{p.stack}</span></span>
+                      <span className="project-arrow"><ArrowUpRight size={25} /></span>
+                    </a>
+                  )}
                   <div className="project-detail">
                     <p>{p.description}</p>
                     <span>PROJECT OVERVIEW</span>
@@ -564,4 +558,23 @@ function SectionHead({ number, label }) {
     </div>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+function Root() {
+  const [route, setRoute] = useState(window.location.hash);
+  useEffect(() => {
+    const onHashChange = () => {
+      const showingCaseStudy = window.location.hash.startsWith("#/projects/");
+      setRoute(window.location.hash);
+      if (showingCaseStudy) window.scrollTo(0, 0);
+      else if (window.location.hash === "#work") {
+        requestAnimationFrame(() => document.getElementById("work")?.scrollIntoView());
+      }
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+  const slug = route.startsWith("#/projects/") ? route.slice("#/projects/".length) : null;
+  if (slug === "investment-platform") return <InvestmentCaseStudy />;
+  if (slug && caseStudies[slug]) return <ProjectCaseStudy key={slug} study={caseStudies[slug]} />;
+  return <App />;
+}
+createRoot(document.getElementById("root")).render(<Root />);
